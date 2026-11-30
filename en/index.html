@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Download VibeLink Agent for Mac</title>
+  <meta name="description" content="Download the signed and notarized VibeLink Agent for Mac. Requires macOS 14 or later on Apple silicon or Intel, and works with the VibeLink iPhone app over a trusted LAN.">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <link rel="alternate" hreflang="zh-Hans" href="../">
+  <link rel="alternate" hreflang="en" href="./">
+  <link rel="alternate" hreflang="ja" href="../ja/">
+  <link rel="stylesheet" href="../site.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="shell">
+      <div class="topline">
+        <a class="brand" href="../">VibeLink Agent</a>
+        <nav class="language-nav" aria-label="Choose language">
+          <a lang="zh-Hans" hreflang="zh-Hans" href="../">简体中文</a>
+          <a lang="en" hreflang="en" href="./" aria-current="true">English</a>
+          <a lang="ja" hreflang="ja" href="../ja/">日本語</a>
+        </nav>
+      </div>
+      <nav class="document-nav" aria-label="Page navigation">
+        <a href="#download">Download</a>
+        <a href="#steps">Install</a>
+        <a href="#requirements">Requirements</a>
+        <a href="#verify">Verify</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="shell page-main">
+    <section class="hero" aria-labelledby="title">
+      <p class="eyebrow">macOS Agent · 0.3.0 build 31</p>
+      <h1 id="title">Bring messages from your iPhone into your Mac workflow.</h1>
+      <p class="intro">Install VibeLink Agent once on your Mac, then use the VibeLink iPhone app to choose a conversation, send text, and append input in verified supported Mac apps over a trusted local network.</p>
+
+      <div class="download-card" id="download">
+        <div class="download-actions">
+          <a class="btn btn-primary" href="../downloads/0.3.0-build31/VibeLink-Agent-0.3.0-build31.dmg" download="VibeLink-Agent-0.3.0-build31.dmg">
+            Download Mac DMG
+            <small>about 11.5 MiB</small>
+          </a>
+          <a class="btn btn-secondary" href="../downloads/0.3.0-build31/MacAgentInstaller.json">Verification manifest</a>
+        </div>
+        <p class="download-meta">Version 0.3.0 (build 31) · macOS 14.0 or later · Universal Apple silicon and Intel installer · Developer ID signed, Apple notarized and ticket stapled</p>
+        <dl class="trust-grid">
+          <div class="trust-item"><dt>Size</dt><dd>12,087,570 bytes</dd></div>
+          <div class="trust-item"><dt>SHA-256</dt><dd class="mono">8578958e…edd00a</dd></div>
+          <div class="trust-item"><dt>Signing identity</dt><dd>ren xingguo (3Q2YTS8A82)</dd></div>
+          <div class="trust-item"><dt>Build date</dt><dd>2026-11-23</dd></div>
+        </dl>
+      </div>
+
+      <p class="notice">This download is the <strong>macOS Agent only</strong>; the iPhone app is distributed separately. Input support, target-app compatibility, remote connectivity and other capabilities depend on the installed version, system permissions and actual verification. Unverified capabilities are not presented as available.</p>
+    </section>
+
+    <section id="steps" aria-labelledby="steps-title">
+      <h2 id="steps-title">Install and connect in four steps</h2>
+      <div class="step-grid">
+        <article class="step-card">
+          <span class="step-number">1</span>
+          <h3>Open the DMG</h3>
+          <p>Download and open the DMG on your Mac, drag VibeLink Agent into Applications, then open it from Launchpad or the Applications folder.</p>
+        </article>
+        <article class="step-card">
+          <span class="step-number">2</span>
+          <h3>Approve Mac permissions</h3>
+          <p>Grant permissions such as Accessibility when macOS prompts you. These system approvals must be completed on the Mac; the iPhone cannot approve them remotely.</p>
+        </article>
+        <article class="step-card">
+          <span class="step-number">3</span>
+          <h3>Join a trusted LAN</h3>
+          <p>Put the iPhone and Mac on the same mutually reachable local network and allow Local Network access on the iPhone. First contact uses trust-on-first-use for the discovered device.</p>
+        </article>
+        <article class="step-card">
+          <span class="step-number">4</span>
+          <h3>Send text from the phone</h3>
+          <p>Choose a conversation and send a short message. The Agent prepares the target input field and preserves existing text by appending the new content. Unknown delivery results are not replayed automatically.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="requirements" aria-labelledby="requirements-title">
+      <h2 id="requirements-title">Requirements</h2>
+      <dl class="facts">
+        <div><dt>Mac</dt><dd>macOS 14.0 or later. The installer is universal and includes arm64 (Apple silicon) and x86_64 (Intel).</dd></div>
+        <div><dt>iPhone</dt><dd>A VibeLink iPhone build compatible with the current protocol; iOS 17 or later. On-device speech recognition also depends on the device, OS and language.</dd></div>
+        <div><dt>Network</dt><dd>First pairing should occur on a trusted LAN. Public relay and forced route selection are available only when the installed app, account and server support and configure them.</dd></div>
+        <div><dt>Target apps</dt><dd>An app you install and use on the Mac. Available actions can vary by application, version and permission state.</dd></div>
+        <div><dt>Audio driver</dt><dd>The current voice flow transcribes on the iPhone. The Mac Agent does not require BlackHole, a virtual audio device or continuous background audio capture.</dd></div>
+      </dl>
+    </section>
+
+    <section id="security" aria-labelledby="security-title">
+      <h2 id="security-title">First connection and device trust</h2>
+      <p>Initial trust is based on the certificate fingerprint discovered on the local network. This trust-on-first-use model does not prove device ownership and does not guarantee protection against a man-in-the-middle during first contact.</p>
+      <p>Later connections verify the pinned certificate, device signatures, revocation state and rollback-protection data. Changes to a known certificate or identity are not accepted automatically. Removing a Mac’s trust on the iPhone blocks automatic rejoining; the corresponding phone authorization must also be removed separately on the Mac.</p>
+    </section>
+
+    <section id="verify" aria-labelledby="verify-title">
+      <h2 id="verify-title">Verify the download</h2>
+      <p>In Terminal on your Mac, change to the download directory and run:</p>
+      <code class="command">shasum -a 256 VibeLink-Agent-0.3.0-build31.dmg</code>
+      <p>Expected SHA-256:</p>
+      <code class="command mono">8578958ef89b4f6fdd8e4e99394bd9f029b08e3a53c8a08195b4181baeedd00a</code>
+      <p>You can also download the <a href="../downloads/0.3.0-build31/VibeLink-Agent-0.3.0-build31.sha256">SHA-256 checksum file</a> and <a href="../downloads/0.3.0-build31/MacAgentInstaller.json">MacAgentInstaller.json</a>. Signing, notarization, ticket stapling and Gatekeeper assessment for this build all passed.</p>
+    </section>
+
+    <section id="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">Installation FAQ</h2>
+      <details class="faq">
+        <summary>What if macOS asks whether to open the app?</summary>
+        <p>The DMG and enclosed app are Developer ID signed and Apple notarized. First confirm that the file came from this page and that its SHA-256 matches. If macOS still blocks it, review the message in System Settings → Privacy &amp; Security and open it only when you trust the source. Do not run a copy with an unknown or mismatched checksum.</p>
+      </details>
+      <details class="faq">
+        <summary>Does this installer include the iPhone app?</summary>
+        <p>No. This is the macOS Agent. The iPhone app is installed separately through an authorized development build, TestFlight or the App Store. Mac distribution and iPhone App Review are independent processes.</p>
+      </details>
+      <details class="faq">
+        <summary>Will a message be typed again automatically?</summary>
+        <p>No. When status is unknown, sending fails or is cancelled, the Mac is offline, or sending conditions are not met, the text remains a draft and is not replayed automatically. Refreshing the page or reconnecting does not resend an unknown command.</p>
+      </details>
+      <details class="faq">
+        <summary>How do I stop using or uninstall the Agent?</summary>
+        <p>Stop the service in Mac Agent, quit the app, then move VibeLink Agent from Applications to the Trash. Revoke unused devices from a retained iPhone or Mac. Identity and deduplication records may remain in Keychain and the local support directory; follow the instructions for your installed version for local cleanup.</p>
+      </details>
+      <details class="faq">
+        <summary>Where can I report installation or connection problems?</summary>
+        <p>Email <a href="mailto:95432531@qq.com">95432531@qq.com</a>. Include the Agent and iPhone versions, macOS version and a general error message. Remove private conversations, screenshots, recordings and device credentials before sending.</p>
+      </details>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell">
+      <p>VibeLink Agent 0.3.0 build 31 · Built 2026-11-23 · © 2026 Atom Group</p>
+    </div>
+  </footer>
+</body>
+</html>

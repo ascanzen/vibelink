@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VibeLink Agent for Mac をダウンロード</title>
+  <meta name="description" content="署名・公証済みの VibeLink Agent for Mac をダウンロード。macOS 14 以降、Apple シリコンと Intel に対応。iPhone アプリと信頼できる LAN で接続します。">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <link rel="alternate" hreflang="zh-Hans" href="../">
+  <link rel="alternate" hreflang="en" href="../en/">
+  <link rel="alternate" hreflang="ja" href="./">
+  <link rel="stylesheet" href="../site.css">
+</head>
+<body>
+  <a class="skip" href="#main">本文へ移動</a>
+  <header class="site-header">
+    <div class="shell">
+      <div class="topline">
+        <a class="brand" href="../">VibeLink Agent</a>
+        <nav class="language-nav" aria-label="言語を選択">
+          <a lang="zh-Hans" hreflang="zh-Hans" href="../">简体中文</a>
+          <a lang="en" hreflang="en" href="../en/">English</a>
+          <a lang="ja" hreflang="ja" href="./" aria-current="true">日本語</a>
+        </nav>
+      </div>
+      <nav class="document-nav" aria-label="ページ内ナビゲーション">
+        <a href="#download">ダウンロード</a>
+        <a href="#steps">インストール</a>
+        <a href="#requirements">必要環境</a>
+        <a href="#verify">検証</a>
+        <a href="#faq">よくある質問</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="shell page-main">
+    <section class="hero" aria-labelledby="title">
+      <p class="eyebrow">macOS Agent · 0.3.0 build 31</p>
+      <h1 id="title">iPhone のメッセージを Mac のワークフローへ。</h1>
+      <p class="intro">Mac に VibeLink Agent を一度インストールし、iPhone の VibeLink から会話を選んで文字を送信すると、対応が確認された Mac アプリの入力欄に既存の文字を残したまま追記できます。</p>
+
+      <div class="download-card" id="download">
+        <div class="download-actions">
+          <a class="btn btn-primary" href="../downloads/0.3.0-build31/VibeLink-Agent-0.3.0-build31.dmg" download="VibeLink-Agent-0.3.0-build31.dmg">
+            Mac DMG をダウンロード
+            <small>約 11.5 MiB</small>
+          </a>
+          <a class="btn btn-secondary" href="../downloads/0.3.0-build31/MacAgentInstaller.json">検証マニフェスト</a>
+        </div>
+        <p class="download-meta">バージョン 0.3.0（build 31）· macOS 14.0 以降 · Apple シリコン／Intel 対応のユニバーサルインストーラ · Developer ID 署名、Apple 公証、チケット固定済み</p>
+        <dl class="trust-grid">
+          <div class="trust-item"><dt>ファイルサイズ</dt><dd>12,087,570 bytes</dd></div>
+          <div class="trust-item"><dt>SHA-256</dt><dd class="mono">8578958e…edd00a</dd></div>
+          <div class="trust-item"><dt>署名主体</dt><dd>ren xingguo (3Q2YTS8A82)</dd></div>
+          <div class="trust-item"><dt>ビルド日</dt><dd>2026-11-23</dd></div>
+        </dl>
+      </div>
+
+      <p class="notice">このダウンロードは <strong>macOS Agent のみ</strong> です。iPhone アプリは別途配布されます。入力対応、対象アプリ、リモート接続などの機能は、インストール済みバージョン、システム権限、実際の検証結果に依存します。未検証の機能を利用可能として表示することはありません。</p>
+    </section>
+
+    <section id="steps" aria-labelledby="steps-title">
+      <h2 id="steps-title">インストールと初回接続の 4 ステップ</h2>
+      <div class="step-grid">
+        <article class="step-card">
+          <span class="step-number">1</span>
+          <h3>DMG を開いてインストール</h3>
+          <p>Mac で DMG をダウンロードして開き、VibeLink Agent を「アプリケーション」へドラッグします。その後、Launchpad またはアプリケーションフォルダから起動してください。</p>
+        </article>
+        <article class="step-card">
+          <span class="step-number">2</span>
+          <h3>Mac で権限を許可</h3>
+          <p>macOS の案内に従い、アクセシビリティなどの必要な権限を許可します。システム権限の確認は Mac 上で行う必要があり、iPhone から代行できません。</p>
+        </article>
+        <article class="step-card">
+          <span class="step-number">3</span>
+          <h3>信頼できる LAN に接続</h3>
+          <p>iPhone と Mac を相互に通信できる同じローカルネットワークに置き、iPhone のローカルネットワーク接続を許可します。初回検出時は TOFU による信頼を行います。</p>
+        </article>
+        <article class="step-card">
+          <span class="step-number">4</span>
+          <h3>iPhone から文字を送信</h3>
+          <p>iPhone で会話を選び、短いメッセージを送信します。Agent が対象入力欄を準備し、既存の文字を残して末尾に追記します。結果が不明な送信を自動で再実行することはありません。</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="requirements" aria-labelledby="requirements-title">
+      <h2 id="requirements-title">必要環境</h2>
+      <dl class="facts">
+        <div><dt>Mac</dt><dd>macOS 14.0 以降。インストーラは arm64（Apple シリコン）と x86_64（Intel）を含むユニバーサルビルドです。</dd></div>
+        <div><dt>iPhone</dt><dd>現在のプロトコルと互換性のある VibeLink iPhone ビルド、および iOS 17 以降。端末内音声認識は端末、OS、言語の対応にも依存します。</dd></div>
+        <div><dt>ネットワーク</dt><dd>初回ペアリングは信頼できる LAN で行ってください。公開中継や強制ルート選択は、インストール済みアプリ、アカウント、サーバーが対応し、設定されている場合に限り利用できます。</dd></div>
+        <div><dt>対象アプリ</dt><dd>Mac にインストールされ、日常的に使用するアプリが必要です。アプリ、バージョン、権限状態によって実行できる操作は異なります。</dd></div>
+        <div><dt>音声ドライバ</dt><dd>現在の音声フローでは iPhone 側で文字起こしします。Mac Agent に BlackHole、仮想サウンドデバイス、継続的なバックグラウンド録音は必要ありません。</dd></div>
+      </dl>
+    </section>
+
+    <section id="security" aria-labelledby="security-title">
+      <h2 id="security-title">初回接続と端末の信頼</h2>
+      <p>初回の信頼は、ローカルネットワークで検出された証明書フィンガープリントに基づきます。この TOFU（初回使用時の信頼）方式は端末の所有を証明せず、初回接続時の中間者攻撃への耐性も保証しません。</p>
+      <p>2 回目以降の接続では、固定した証明書、端末署名、失効状態、ロールバック防止情報を検証します。既知の証明書や識別情報が変更された場合、自動では受け入れません。iPhone で Mac の信頼を削除すると、その Mac の自動再ペアリングをブロックします。Mac 側に残る iPhone の認可は、Mac Agent で別途削除してください。</p>
+    </section>
+
+    <section id="verify" aria-labelledby="verify-title">
+      <h2 id="verify-title">ダウンロードファイルの検証</h2>
+      <p>Mac の「ターミナル」でダウンロードフォルダへ移動し、次のコマンドを実行してください。</p>
+      <code class="command">shasum -a 256 VibeLink-Agent-0.3.0-build31.dmg</code>
+      <p>期待される SHA-256：</p>
+      <code class="command mono">8578958ef89b4f6fdd8e4e99394bd9f029b08e3a53c8a08195b4181baeedd00a</code>
+      <p><a href="../downloads/0.3.0-build31/VibeLink-Agent-0.3.0-build31.sha256">SHA-256 チェックサムファイル</a> と <a href="../downloads/0.3.0-build31/MacAgentInstaller.json">MacAgentInstaller.json</a> も利用できます。このビルドの署名、公証、チケット固定、Gatekeeper 評価はすべて合格しています。</p>
+    </section>
+
+    <section id="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">インストールのよくある質問</h2>
+      <details class="faq">
+        <summary>macOS で開くか確認された場合は？</summary>
+        <p>DMG と内部アプリは Developer ID で署名され、Apple で公証されています。まず本ページから取得したことと SHA-256 が一致することを確認してください。それでもブロックされる場合は、「システム設定 → プライバシーとセキュリティ」のメッセージを確認し、信頼できる場合のみ開いてください。不明なファイルやチェックサムが一致しないコピーは実行しないでください。</p>
+      </details>
+      <details class="faq">
+        <summary>iPhone アプリも含まれますか？</summary>
+        <p>いいえ、これは macOS Agent です。iPhone アプリは許可された開発ビルド、TestFlight、または App Store から別途インストールします。Mac の配布と iPhone App の審査は別の手続きです。</p>
+      </details>
+      <details class="faq">
+        <summary>送信した文字が自動で再入力されますか？</summary>
+        <p>いいえ。状態が不明、送信失敗、キャンセル、Mac がオフライン、または送信条件を満たさない場合、文字は下書きとして残り、自動で再実行されません。ページ更新や再接続で不明なコマンドが再送信されることもありません。</p>
+      </details>
+      <details class="faq">
+        <summary>利用を停止またはアンインストールするには？</summary>
+        <p>Mac Agent でサービスを停止してアプリを終了し、VibeLink Agent を「アプリケーション」からゴミ箱へ移動します。使わなくなった端末は、残している iPhone または Mac から信頼を取り消してください。Keychain やローカルサポートディレクトリに識別情報や重複防止記録が残る場合があるため、ローカル削除の手順はインストール済みバージョンの案内を確認してください。</p>
+      </details>
+      <details class="faq">
+        <summary>インストールや接続の問題はどこへ連絡しますか？</summary>
+        <p><a href="mailto:95432531@qq.com">95432531@qq.com</a> へメールしてください。Agent と iPhone のバージョン、macOS のバージョン、一般的なエラー内容を添え、私的な会話、スクリーンショット、録音、端末認証情報は削除してください。</p>
+      </details>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell">
+      <p>VibeLink Agent 0.3.0 build 31 · ビルド日 2026-11-23 · © 2026 Atom Group</p>
+    </div>
+  </footer>
+</body>
+</html>
