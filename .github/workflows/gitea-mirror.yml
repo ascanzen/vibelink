@@ -1,0 +1,64 @@
+name: Mirror to Gitea
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: gitea-mirror
+  cancel-in-progress: false
+
+jobs:
+  mirror:
+    name: Mirror all refs to Gitea
+    runs-on: ubuntu-latest
+    env:
+      GITEA_HOST: ${{ secrets.GITEA_HOST }}
+      GITEA_OWNER: ${{ secrets.GITEA_OWNER }}
+      GITEA_USERNAME: ${{ secrets.GITEA_USERNAME }}
+      GITEA_TOKEN: ${{ secrets.GITEA_TOKEN }}
+      GITEA_REPO: ${{ secrets.GITEA_REPO || 'vibelink' }}
+    steps:
+      - name: Check out complete repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Push mirror to Gitea
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          required_vars=(GITEA_HOST GITEA_OWNER GITEA_USERNAME GITEA_TOKEN)
+          for var_name in "${required_vars[@]}"; do
+            if [[ -z "${!var_name:-}" ]]; then
+              echo "Missing required secret: ${var_name}" >&2
+              exit 1
+            fi
+          done
+
+          host="${GITEA_HOST%/}"
+          if [[ "$host" == http://* || "$host" == https://* ]]; then
+            host="${host#*://}"
+          fi
+
+          askpass_path="${RUNNER_TEMP}/gitea-askpass.sh"
+          cat > "$askpass_path" <<'EOF'
+          #!/bin/sh
+          printf '%s\n' "$GITEA_TOKEN"
+          EOF
+          chmod 700 "$askpass_path"
+
+          gitea_url="https://${GITEA_USERNAME}@${host}/${GITEA_OWNER}/${GITEA_REPO}.git"
+          git remote add gitea "$gitea_url"
+          GIT_ASKPASS="$askpass_path" git push --mirror gitea
+
+      - name: Verify Gitea remote refs
+        shell: bash
+        run: |
+          set -euo pipefail
+          askpass_path="${RUNNER_TEMP}/gitea-askpass.sh"
+          GIT_ASKPASS="$askpass_path" git ls-remote --heads --tags gitea
