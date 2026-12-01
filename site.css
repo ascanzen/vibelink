@@ -98,6 +98,12 @@ li::marker { color: var(--secondary); }
 .btn-secondary:hover { text-decoration: none; border-color: var(--accent); }
 .btn small { font-weight: 550; opacity: .82; }
 .download-meta { margin: 18px 0 0; color: var(--secondary); font-size: .95rem; }
+.mirror-source { margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--border); }
+.mirror-source p { margin: 0 0 10px; color: var(--secondary); font-size: .92rem; }
+.mirror-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
+.mirror-actions .btn { min-height: 44px; padding-inline: 18px; }
+.mirror-actions .repo-link { display: inline-flex; min-height: 44px; align-items: center; }
+.mirror-note { margin-top: 10px !important; }
 .trust-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 22px 0 0; }
 .trust-item { border: 1px solid var(--border); border-radius: 14px; padding: 14px 16px; background: color-mix(in srgb, var(--surface) 72%, transparent); }
 .trust-item dt { color: var(--secondary); font-size: .82rem; margin-bottom: 5px; }

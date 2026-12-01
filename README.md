@@ -30,6 +30,9 @@ python3 -m http.server 8080
 
 GitHub push 后可通过 GitHub Actions 自动把完整仓库镜像到 Gitea，用于代码备份和安装包备用下载。Gitea 地址、用户名和令牌通过 GitHub Secrets 注入，不写入仓库。
 
+- Gitea 仓库：<https://gitea.com/ascanzen/vibelink>
+- Gitea DMG 直链：<https://gitea.com/ascanzen/vibelink/raw/branch/main/downloads/0.3.0-build31/VibeLink-Agent-0.3.0-build31.dmg>
+
 配置步骤、Secrets 名称和下载校验规则见 [Gitea 双源备份](docs/gitea-mirror.md)。
 
 ## 发布到 GitHub Pages
