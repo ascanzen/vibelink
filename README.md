@@ -26,6 +26,15 @@ python3 -m http.server 8080
 - English：<http://127.0.0.1:8080/en/>
 - 日本語：<http://127.0.0.1:8080/ja/>
 
+## 一键发布
+
+```bash
+make verify   # 校验元数据、SHA-256 和本地链接
+make publish  # 校验、提交、打标签并推送到 GitHub
+```
+
+发布标签格式为 `v<version>-build<build>`，例如 `v0.3.0-build31`。
+
 ## Gitea 双源备份
 
 GitHub push 后可通过 GitHub Actions 自动把完整仓库镜像到 Gitea，用于代码备份和安装包备用下载。Gitea 地址、用户名和令牌通过 GitHub Secrets 注入，不写入仓库。
