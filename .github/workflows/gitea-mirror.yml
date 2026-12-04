@@ -54,7 +54,21 @@ jobs:
           gitea_url="https://${GITEA_USERNAME}@${host}/${GITEA_OWNER}/${GITEA_REPO}.git"
           git remote add gitea "$gitea_url"
           GIT_ASKPASS="$askpass_path" git push gitea --all
-          GIT_ASKPASS="$askpass_path" git push gitea --tags
+          existing_tags_file="${RUNNER_TEMP}/gitea-tags"
+          GIT_ASKPASS="$askpass_path" git ls-remote --tags gitea > "$existing_tags_file"
+          while IFS= read -r tag; do
+            remote_tag=""
+            while IFS=$'\t' read -r _ ref; do
+              candidate="${ref#refs/tags/}"
+              candidate="${candidate%^{}}"
+              if [ "$candidate" = "$tag" ]; then
+                remote_tag="$candidate"
+              fi
+            done < "$existing_tags_file"
+            if [ -z "$remote_tag" ]; then
+              GIT_ASKPASS="$askpass_path" git push gitea "refs/tags/$tag:refs/tags/$tag"
+            fi
+          done < <(git tag)
 
       - name: Verify Gitea remote refs
         shell: bash
