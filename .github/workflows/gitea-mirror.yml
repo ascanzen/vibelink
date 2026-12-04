@@ -13,7 +13,7 @@ concurrency:
 
 jobs:
   mirror:
-    name: Mirror all refs to Gitea
+    name: Mirror branches and tags to Gitea
     runs-on: ubuntu-latest
     env:
       GITEA_HOST: ${{ secrets.GITEA_HOST }}
@@ -46,15 +46,15 @@ jobs:
           fi
 
           askpass_path="${RUNNER_TEMP}/gitea-askpass.sh"
-          cat > "$askpass_path" <<'EOF'
-          #!/bin/sh
-          printf '%s\n' "$GITEA_TOKEN"
-          EOF
+          printf '%s\n' \
+            '#!/bin/sh' \
+            "printf '%s\n' \"\$GITEA_TOKEN\"" > "$askpass_path"
           chmod 700 "$askpass_path"
 
           gitea_url="https://${GITEA_USERNAME}@${host}/${GITEA_OWNER}/${GITEA_REPO}.git"
           git remote add gitea "$gitea_url"
-          GIT_ASKPASS="$askpass_path" git push --mirror gitea
+          GIT_ASKPASS="$askpass_path" git push gitea --all
+          GIT_ASKPASS="$askpass_path" git push gitea --tags
 
       - name: Verify Gitea remote refs
         shell: bash
