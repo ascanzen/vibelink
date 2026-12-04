@@ -2,13 +2,13 @@
   "schemaVersion": 1,
   "product": "VibeLink Agent",
   "version": "0.3.0",
-  "build": 31,
-  "fileName": "VibeLink-Agent-0.3.0-build31.dmg",
-  "path": "downloads/0.3.0-build31/VibeLink-Agent-0.3.0-build31.dmg",
-  "manifestPath": "downloads/0.3.0-build31/MacAgentInstaller.json",
-  "checksumPath": "downloads/0.3.0-build31/VibeLink-Agent-0.3.0-build31.sha256",
-  "byteCount": 12087570,
-  "sha256": "8578958ef89b4f6fdd8e4e99394bd9f029b08e3a53c8a08195b4181baeedd00a",
+  "build": 110,
+  "fileName": "VibeLink-Agent-0.3.0-build110.dmg",
+  "path": "downloads/0.3.0-build110/VibeLink-Agent-0.3.0-build110.dmg",
+  "manifestPath": "downloads/0.3.0-build110/MacAgentInstaller.json",
+  "checksumPath": "downloads/0.3.0-build110/VibeLink-Agent-0.3.0-build110.sha256",
+  "byteCount": 21618669,
+  "sha256": "cea7609f3b84d91fe55ddccc2da782778b5934a2cf4ac0065dee3706b762f913",
   "minimumMacOS": "14.0",
   "architectures": [
     "arm64",
@@ -19,10 +19,10 @@
   "developerIDTeamID": "3Q2YTS8A82",
   "notarization": {
     "status": "Accepted",
-    "submissionID": "8890843f-5165-4d5c-9834-bc4d5204bf3e",
+    "submissionID": "be68110f-931a-4a7f-869e-5f9beca71447",
     "ticketStapled": true,
     "gatekeeperAssessed": true,
-    "verifiedAtUTC": "2026-11-23T07:01:58.248372+00:00"
+    "verifiedAtUTC": "2026-12-04T17:10:27.984960+00:00"
   },
   "pagePaths": {
     "zh-Hans": "./",

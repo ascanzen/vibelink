@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "product": "VibeLink Agent",
+  "version": "0.3.0",
+  "fileName": "VibeLink-Agent-0.3.0.dmg",
+  "byteCount": 21618669,
+  "sha256": "cea7609f3b84d91fe55ddccc2da782778b5934a2cf4ac0065dee3706b762f913",
+  "minimumMacOS": "14.0",
+  "architectures": [
+    "arm64",
+    "x86_64"
+  ],
+  "distribution": "developer-id-notarized",
+  "developerIDApplication": "Developer ID Application: ren xingguo (3Q2YTS8A82)",
+  "developerIDTeamID": "3Q2YTS8A82",
+  "notarizationTicketStapled": true
+}
